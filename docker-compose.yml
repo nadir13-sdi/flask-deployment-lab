@@ -5,19 +5,13 @@ services:
       dockerfile: flask_app/Dockerfile
     container_name: flask_sample_app
     ports:
-      - "5050:5050"
+      - "5051:5050"
     restart: unless-stopped
-
   app2:
     build:
       context: .
       dockerfile: flask_app_login/Dockerfile
     container_name: flask_login_app
     ports:
-      - "5555:5555"
-    volumes:
-      - login_data:/app/data
+      - "5556:5555"
     restart: unless-stopped
-
-volumes:
-  login_data:
