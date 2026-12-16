@@ -12,7 +12,17 @@ def main():
     <head><title>App 1</title></head>
     <body style="background-color: #b5c7e3; font-family: 'Times New Roman', serif; padding: 10px;">
         <h1>App 1 - Client IP: {request.remote_addr}</h1>
-        <h2>Heure actuelle : {now}</h2>
+        <h2>Heure actuelle : <span id="clock">{now}</span></h2>
+        <script>
+            function updateClock() {{
+                const d = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                document.getElementById('clock').textContent =
+                    pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' +
+                    pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+            }}
+            setInterval(updateClock, 1000);
+        </script>
     </body>
     </html>
     """
